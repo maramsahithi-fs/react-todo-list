@@ -10,6 +10,7 @@ function App() {
   const [editingId, setEditingId] = useState(null);
   const [editTitle, setEditTitle] = useState("");
   const [editDescription, setEditDescription] = useState("");
+  const API_URL = "https://prod-main-api-704464-00tre1p1erm.compute.instacloud-edge.com/api/v1/todos/";
 
   const totalTasks = todos.length;
   const completedTasks = todos.filter(
@@ -22,9 +23,7 @@ function App() {
       try {
         setLoading(true);
         setError("");
-        const response = await fetch(
-          "https://api.freeapi.app/api/v1/todos/"
-        );
+        const response = await fetch(API_URL);
         if(!response.ok) {
           throw new Error("Could not load tasks");
         }
@@ -46,8 +45,7 @@ function App() {
       }
       try {
         setError("");
-        const response = await fetch(
-          "https://api.freeapi.app/api/v1/todos/",
+        const response = await fetch(API_URL,
           {
             method: "POST",
             headers: {
@@ -79,7 +77,7 @@ function App() {
       try {
         setError("");
         const response = await fetch(
-          `https://api.freeapi.app/api/v1/todos/toggle/status/${todo._id}`,
+          `${API_URL}toggle/status/${todo._id}`,
           {
             method: "PATCH",
           }
@@ -101,7 +99,7 @@ function App() {
       try {
         setError("");
         const response = await fetch(
-          `https://api.freeapi.app/api/v1/todos/${todoId}`,
+          `${API_URL}${todoId}`,
           {
             method: "DELETE",
           }
@@ -121,7 +119,7 @@ function App() {
       try {
         setError("");
         const response = await fetch(
-          `https://api.freeapi.app/api/v1/todos/${todoId}`
+          `${API_URL}${todoId}`
         );
 
         const result = await response.json();
@@ -141,7 +139,7 @@ function App() {
       try {
         setError("") ;
         const response = await fetch(
-          `https://api.freeapi.app/api/v1/todos/${todoId}`,
+        `${API_URL}${todoId}`,
           {
             method: "PATCH",
             headers: {
@@ -350,7 +348,7 @@ function App() {
                       onChange={(e) => setEditTitle(e.target.value)}
                       placeholder='Edit task title'
                       required
-                      className='w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100'
+                      className='w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100'
                       />
 
                       <textarea
@@ -358,7 +356,7 @@ function App() {
                       onChange={(e) => setEditDescription(e.target.value)}
                       placeholder='Edit task description'
                       rows={3}
-                      className='w-full rounded-lg border border-slate-300 bg-white px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100'
+                      className='w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100'
                       />
 
                       <div className="flex flex-wrap gap-2">
