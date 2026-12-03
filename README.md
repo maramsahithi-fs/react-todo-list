@@ -31,7 +31,7 @@ I then developed this React frontend to practice API integration and CRUD operat
 - **API Provider:** [FreeAPI](https://freeapi.app/)
 - **API Documentation:** [FreeAPI Documentation](https://freeapi.app/docs)
 - **Backend Source Code:** [FreeAPI GitHub Repository](https://github.com/hiteshchoudhary/apihub)
-- **API Base URL:** `https://api.freeapi.app/api/v1`
+- **API Base URL:** `https://prod-main-api-704464-00tre1p1erm.compute.instacloud-edge.com/api/v1`
 - **Todo Endpoint:** `/todos/`
 
 ### API Operations
