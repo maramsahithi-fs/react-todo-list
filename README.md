@@ -74,14 +74,15 @@ npm run dev
 
 Open the local URL displayed in your terminal, usually `http://localhost:5173`.
 
-### CORS Configuration
+## CORS Configuration
 
 For local development, the FreeAPI backend must allow requests from the React development server.
 
 The backend's `.env` file uses the following configuration:
 
 ```env
-CORS_ORIGIN=http://localhost:5173
+CORS_ORIGIN=http://localhost:5173 
+```
 
 ##  Screenshots
 
