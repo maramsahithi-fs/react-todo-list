@@ -29,8 +29,10 @@ I learned about FreeAPI through a YouTube tutorial, cloned the tutorial creator'
 I then developed this React frontend to practice API integration and CRUD operations. The current frontend uses the hosted FreeAPI service to retrieve and manage Todo List data.
 
 - **API Provider:** [FreeAPI](https://freeapi.app/)
-- **API Documentation:** [FreeAPI API Docs](https://api.freeapi.app/)
-- **API Base URL:** `https://api.freeapi.app/api/v1/todos/`
+- **API Documentation:** [FreeAPI Documentation](https://freeapi.app/docs)
+- **Backend Source Code:** [FreeAPI GitHub Repository](https://github.com/hiteshchoudhary/apihub)
+- **API Base URL:** `https://api.freeapi.app/api/v1`
+- **Todo Endpoint:** `/todos/`
 
 ### API Operations
 
@@ -71,6 +73,15 @@ npm run dev
 ```
 
 Open the local URL displayed in your terminal, usually `http://localhost:5173`.
+
+### CORS Configuration
+
+For local development, the FreeAPI backend must allow requests from the React development server.
+
+The backend's `.env` file uses the following configuration:
+
+```env
+CORS_ORIGIN=http://localhost:5173
 
 ##  Screenshots
 
